@@ -228,15 +228,17 @@ vs incremental-cache consistency (< 1e-4), mismatched `d_model`/`d_dec`,
 
 ## Acknowledgements and references
 
-- [Summer110622/Pixel](https://github.com/Summer110622/Pixel) and
-  [Summer110622/PixelOmni](https://github.com/Summer110622/PixelOmni) —
+- [Summer110622](https://github.com/Summer110622)'s
+  [Pixel](https://github.com/Summer110622/Pixel) and
+  [PixelOmni](https://github.com/Summer110622/PixelOmni) —
   the RGB-pixel byte modelling this work started from, and the current
   upstream decoder CPD is benchmarked against.
 - **MegaByte** and **BLT (Byte Latent Transformer)** — the patch-based
   byte modelling lineage whose local/global split inspired giving the
   local byte level real computation instead of parallel heads.
-- **Somme4096** — compute for the experiments behind these benchmarks
-  (Google Colab resources) was generously provided by Somme4096.
+- [**Somme4096**](https://github.com/Somme4096) — compute for the
+  experiments behind these benchmarks (Google Colab resources) was
+  generously provided by [Somme4096](https://github.com/Somme4096).
   Thank you.
 
 ## License

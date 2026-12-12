@@ -373,7 +373,10 @@ Stated without varnish:
 ## Acknowledgements
 
 Compute for the experiments reported here (Google Colab resources) was
-generously provided by **Somme4096**. The RGB-pixel formulation and the
-upstream decoders benchmarked against are due to Summer110622's Pixel
-and PixelOmni; the patch-based byte-modelling lineage follows MegaByte
-and BLT (Byte Latent Transformer).
+generously provided by [**Somme4096**](https://github.com/Somme4096).
+The RGB-pixel formulation and the upstream decoders benchmarked against
+are due to [Summer110622](https://github.com/Summer110622)'s
+[Pixel](https://github.com/Summer110622/Pixel) and
+[PixelOmni](https://github.com/Summer110622/PixelOmni); the patch-based
+byte-modelling lineage follows MegaByte and BLT (Byte Latent
+Transformer).
