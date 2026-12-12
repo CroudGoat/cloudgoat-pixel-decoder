@@ -150,8 +150,8 @@ design, and an established local-decoder baseline:
   in Section 6.4.
 \end{enumerate}
 
-CPD is another byte-level decoder design (Section 4), not the first use
-of local byte computation. Its distinguishing combination is a direct
+CPD is another byte-level decoder design, not the first use
+of local byte computation (Section 6.4 and Related work). Its distinguishing combination is a direct
 byte-0 readout, per-slot projections of one trunk state, and SWA over a
 shifted continuous byte stream, packaged with independent dimensions and
 general \texttt{K}.
@@ -275,10 +275,10 @@ p(b0 | h_t) * p(b1 | h_t, b0) * ... * p(b_{K-1} | h_t, b0..b_{K-2})
 
 Figure 1 summarises the data flow.
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig1_architecture_en.png}
-\caption{Figure 1. CPD (K=3): byte 0 is read straight from
+\caption{CPD (K=3): byte 0 is read straight from
 \texttt{h\_t}; bytes 1..K-1 are read from a 2-layer causal SWA decoder
 over the continuous byte stream shifted right by one byte, with per-slot
 injection \texttt{proj\_c(RMSNorm(h\_t))} carrying trunk context into
@@ -462,10 +462,10 @@ CPD & 0.7934 & 0.7952 / 0.7828 / 0.8022 & 315,490 & 0.86 & 86.4 / 84.5 &
 0.7920} & 232,564 & 1.13 & 33.0 / 31.5 & 0 / 0 \\
 \end{longtable}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig2_four_generations_en.png}
-\caption{Figure 2. Five decoder designs on the strong trunk
+\caption{Five decoder designs on the strong trunk
 (\texttt{concat\_mlp} + modern + Muon + WSD, seed 0): held-out BPB,
 Japanese and English. The MegaByte-style local decoder has the lowest
 BPB in both languages.}
@@ -489,10 +489,10 @@ local2 & 2.0640 & 2.1830 / 2.0660 / 1.9429 & 1.2055 & 1.2267 / 1.1958 /
 \textbf{1.0744} & 1.2495 / 0.9869 / 0.9866 & −0.728 \\
 \end{longtable}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig3_phase_gap_en.png}
-\caption{Figure 3. Phase-probe gap on the strong trunk (Japanese): how
+\caption{Phase-probe gap on the strong trunk (Japanese): how
 much worse the same bytes score when they land in channel B rather than
 R. With CPD the gap is gone.}
 \end{figure}
@@ -591,10 +591,10 @@ more. But K=6 CPD (1.6247) is still worse in absolute BPB than K=3 CPD
 a free win under these conditions, and inference needs K−1 = 5 decoder
 passes (50.6 px/s).
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig4_generality_en.png}
-\caption{Figure 4. CPD across regimes (Japanese, seed 0): weak Pixel
+\caption{CPD across regimes (Japanese, seed 0): weak Pixel
 trunk, GRU trunk, and K=6 patches. In each panel the improvement comes
 from swapping the decoder alone.}
 \end{figure}

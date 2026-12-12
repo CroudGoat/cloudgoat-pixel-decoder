@@ -60,10 +60,13 @@
 \setmainfont{Noto Serif}
 \setsansfont{Noto Serif}
 \setmonofont{DejaVu Sans Mono}[Scale=0.85]
-\usepackage{xeCJK}
-\setCJKmainfont{Noto Serif CJK JP}
-\setCJKsansfont{Noto Serif CJK JP}
-\setCJKmonofont{Noto Sans Mono CJK JP}
+% Build with LuaLaTeX: XeTeX selects simplified-Chinese glyphs from the
+% Noto Serif CJK TTC (e.g. U+9038), luatexja selects the Japanese face.
+% (luatexja defaults also need the haranoaji package present.)
+\usepackage{luatexja-fontspec}
+\setmainjfont{Noto Serif CJK JP}
+\setsansjfont{Noto Serif CJK JP}
+\setmonojfont{Noto Sans Mono CJK JP}
 \usepackage{microtype}
 \usepackage{etoolbox}
 \AtBeginEnvironment{longtable}{\footnotesize}
@@ -156,8 +159,7 @@ causal トランクを走らせる。 注意系列はこれで 3 分の 1 に短
 \end{enumerate}
 
 CPD
-はバイトレベルのデコーダ設計の一つであり、ローカルなバイト計算の最初の使用ではない（第
-4 節）。 その特徴的な組み合わせは、バイト 0
+はバイトレベルのデコーダ設計の一つであり、ローカルなバイト計算の最初の使用ではない（第 6.4 節および関連研究）。 その特徴的な組み合わせは、バイト 0
 の直出し、単一トランク状態のスロット別射影、右シフトした連続バイト列への
 SWA であり、独立次元と一般の \texttt{K}
 を持つモジュールとして切り出されている。
@@ -287,10 +289,10 @@ p(b0 | h_t) * p(b1 | h_t, b0) * ... * p(b_{K-1} | h_t, b0..b_{K-2})
 
 図 1 にデータフローを示す。
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig1_architecture_ja.png}
-\caption{図 1. CPD（K=3）の構成。バイト 0 は \texttt{h\_t}
+\caption{CPD（K=3）の構成。バイト 0 は \texttt{h\_t}
 から直出しし、バイト 1..K−1 は、1 バイト右シフトした連続バイト列に対する
 2 層 causal SWA デコーダから読み出す。スロット別注入
 \texttt{proj\_c(RMSNorm(h\_t))} がトランク文脈を全位置へ入れる。}
@@ -476,10 +478,10 @@ CPD & 0.7934 & 0.7952 / 0.7828 / 0.8022 & 315,490 & 0.86 & 86.4 / 84.5 &
 0.7920} & 232,564 & 1.13 & 33.0 / 31.5 & 0 / 0 \\
 \end{longtable}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig2_four_generations_ja.png}
-\caption{図 2. 強いトランク（\texttt{concat\_mlp} + modern + Muon +
+\caption{強いトランク（\texttt{concat\_mlp} + modern + Muon +
 WSD、seed 0）における 5 方式の held-out
 BPB。日本語と英語である。MegaByte 型 ローカルデコーダが両言語で最低の
 BPB を示す。}
@@ -503,11 +505,10 @@ local2 & 2.0640 & 2.1830 / 2.0660 / 1.9429 & 1.2055 & 1.2267 / 1.1958 /
 \textbf{1.0744} & 1.2495 / 0.9869 / 0.9866 & −0.728 \\
 \end{longtable}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig3_phase_gap_ja.png}
-\caption{図 3.
-強いトランク（日本語）における位相プローブ格差。同じバイトが R ではなく
+\caption{強いトランク（日本語）における位相プローブ格差。同じバイトが R ではなく
 B に落ちたときにどれだけ悪化するかを示す。CPD では格差が 消滅する。}
 \end{figure}
 
@@ -609,10 +610,10 @@ K=3 CPD（1.5905）より悪い。
 これらの条件の下では、K を長くしても絶対品質は上がらない。 推論には K−1
 = 5 回のデコーダ通過が必要である（50.6 px/s）。
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/fig4_generality_ja.png}
-\caption{図 4. レジームを横断した CPD（日本語、seed 0）。弱い Pixel
+\caption{レジームを横断した CPD（日本語、seed 0）。弱い Pixel
 トランク、GRU トランク、K=6 パッチである。各パネルで、改善は
 デコーダの交換のみによる。}
 \end{figure}
