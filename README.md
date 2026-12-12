@@ -106,8 +106,8 @@ a complete train-and-generate example with GRU and Transformer trunks.
 
 All numbers are held-out **bits per byte (BPB, lower is better)** from
 10M-parameter models, parameter-matched to 10,278,736 ± 0.5% by adjusting
-the trunk, block 128 patches, 3 epochs, batch 32. Japanese: Aozora Bunko
-30MB. English: TinyStories 30MB. Full conditions, per-channel BPB, speed,
+the trunk FFN intermediate width (SwiGLU inter), block 128 patches,
+3 epochs, batch 32. Japanese: Aozora Bunko 30MB. English: TinyStories 30MB. Full conditions, per-channel BPB, speed,
 VRAM, UTF-8 error counts, and phase-probe diagnostics are in
 [`docs/TECH_REPORT.md`](docs/TECH_REPORT.md).
 

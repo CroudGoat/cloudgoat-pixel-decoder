@@ -8,7 +8,8 @@ stated otherwise. BPB = held-out bits per byte (lower is better).
 Japanese data: Aozora Bunko, 30MB train / 507,067-byte held-out.
 English data: TinyStories, 30MB train / 162,958-byte held-out.
 Common setup: block 128 patches (384 bytes), batch 32, 3 epochs,
-parameter-matched to 10,278,736 ± 0.5% by adjusting trunk width, so
+parameter-matched to 10,278,736 ± 0.5% by adjusting the trunk FFN
+intermediate width (SwiGLU inter; hidden size fixed at 320), so
 decoder variants differ in structure, not size.
 
 ---
