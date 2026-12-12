@@ -129,6 +129,14 @@ VRAM; SWA-B was best on EN and reversed the gap.
 p(b0 | h_t) * p(b1 | h_t, b0) * ... * p(b_{K-1} | h_t, b0..b_{K-2})
 ```
 
+Figure 1 summarises the data flow.
+
+![Figure 1. CPD (K=3): byte 0 is read straight from `h_t`; bytes
+1..K-1 are read from a 2-layer causal SWA decoder over the continuous
+byte stream shifted right by one byte, with per-slot injection
+`proj_c(RMSNorm(h_t))` carrying trunk context into every
+position.](figures/fig1_architecture_en.png)
+
 - **Byte 0** is predicted straight from the trunk state:
   `logits_0 = r_head(h_t)`, `r_head: d_model -> 256`. It never passes
   through the decoder blocks, so it cannot be degraded by them.
@@ -243,6 +251,10 @@ Strong trunk, English:
 | local2 | 0.7986 | 0.7832 / 0.7901 / 0.8226 | 302,662 | 1.35 | 135.1 / 133.3 | 0 / 0 |
 | **CPD** | **0.7934** | 0.7952 / 0.7828 / 0.8022 | 315,490 | 0.86 | 86.4 / 84.5 | 0 / 0 |
 
+![Figure 2. Four decoder generations on the strong trunk
+(`concat_mlp` + modern + Muon + WSD, seed 0): held-out BPB, Japanese
+and English.](figures/fig2_four_generations_en.png)
+
 Weak trunk (original Pixel-style `sum` input + classic trunk + AdamW):
 
 | Decoder | JA BPB | JA R/G/B | EN BPB | EN R/G/B | JA phase gap |
@@ -250,6 +262,10 @@ Weak trunk (original Pixel-style `sum` input + classic trunk + AdamW):
 | classic | 2.5634 | 2.1399 / 2.7326 / 2.8176 | 1.9049 | 1.2346 / 1.9285 / 2.5517 | +0.836 |
 | local2 | 2.0640 | 2.1830 / 2.0660 / 1.9429 | 1.2055 | 1.2267 / 1.1958 / 1.1940 | −0.285 |
 | **CPD** | **1.8697** | 2.2876 / 1.6756 / 1.6459 | **1.0744** | 1.2495 / 0.9869 / 0.9866 | −0.728 |
+
+![Figure 3. Phase-probe gap on the strong trunk (Japanese): how much
+worse the same bytes score when they land in channel B rather than R.
+With CPD the gap is gone.](figures/fig3_phase_gap_en.png)
 
 Notes:
 
@@ -315,6 +331,10 @@ more. But K=6 CPD (1.6247) is still worse in absolute BPB than K=3 CPD
 (trunk-direct) becomes the worst channel (1.7169). Lengthening K is not
 a free win under these conditions, and inference needs K−1 = 5 decoder
 passes (50.6 px/s).
+
+![Figure 4. CPD across regimes (Japanese, seed 0): weak Pixel trunk,
+GRU trunk, and K=6 patches. In each panel the improvement comes from
+swapping the decoder alone.](figures/fig4_generality_en.png)
 
 ## 7. Trade-offs and limitations
 

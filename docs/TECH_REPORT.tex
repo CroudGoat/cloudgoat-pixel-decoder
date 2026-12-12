@@ -40,6 +40,9 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\makeatletter\long\def\@makecaption#1#2{\vskip\abovecaptionskip{\small\textbf{#1.} #2}\vskip\belowcaptionskip}\makeatother
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -257,6 +260,14 @@ shipped)}\label{cpd-design-cpd-swa-a-as-shipped}
 p(b0 | h_t) * p(b1 | h_t, b0) * ... * p(b_{K-1} | h_t, b0..b_{K-2})
 \end{verbatim}
 
+Figure 1 summarises the data flow.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_architecture_en.png}
+\caption{CPD (K=3): byte 0 is read straight from $h_t$; bytes 1..K-1 are read from a 2-layer causal SWA decoder over the continuous byte stream shifted right by one byte, with per-slot injection \texttt{proj\_c(RMSNorm(h\_t))} carrying trunk context into every position.}
+\end{figure}
+
 \begin{itemize}
 \tightlist
 \item
@@ -428,6 +439,12 @@ local2 & 0.7986 & 0.7832 / 0.7901 / 0.8226 & 302,662 & 1.35 & 135.1 /
 0.86 & 86.4 / 84.5 & 0 / 0 \\
 \end{longtable}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_four_generations_en.png}
+\caption{Four decoder generations on the strong trunk (\texttt{concat\_mlp} + modern + Muon + WSD, seed 0): held-out BPB, Japanese and English.}
+\end{figure}
+
 Weak trunk (original Pixel-style \texttt{sum} input + classic trunk +
 AdamW):
 
@@ -445,6 +462,12 @@ local2 & 2.0640 & 2.1830 / 2.0660 / 1.9429 & 1.2055 & 1.2267 / 1.1958 /
 \textbf{CPD} & \textbf{1.8697} & 2.2876 / 1.6756 / 1.6459 &
 \textbf{1.0744} & 1.2495 / 0.9869 / 0.9866 & −0.728 \\
 \end{longtable}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_phase_gap_en.png}
+\caption{Phase-probe gap on the strong trunk (Japanese): how much worse the same bytes score when they land in channel B rather than R. With CPD the gap is gone.}
+\end{figure}
 
 Notes:
 
@@ -536,6 +559,12 @@ more. But K=6 CPD (1.6247) is still worse in absolute BPB than K=3 CPD
 (trunk-direct) becomes the worst channel (1.7169). Lengthening K is not
 a free win under these conditions, and inference needs K−1 = 5 decoder
 passes (50.6 px/s).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_generality_en.png}
+\caption{CPD across regimes (Japanese, seed 0): weak Pixel trunk, GRU trunk, and K=6 patches. In each panel the improvement comes from swapping the decoder alone.}
+\end{figure}
 
 \section{7. Trade-offs and
 limitations}\label{trade-offs-and-limitations}

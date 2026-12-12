@@ -40,6 +40,10 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\makeatletter\long\def\@makecaption#1#2{\vskip\abovecaptionskip{\small\textbf{#1.} #2}\vskip\belowcaptionskip}\makeatother
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\figurename}{図}
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -269,6 +273,15 @@ CPD-SWA-B & 1.6168 & 1.6438 / 1.6148 / \textbf{1.5917} & \textbf{0.8333}
 p(b0 | h_t) * p(b1 | h_t, b0) * ... * p(b_{K-1} | h_t, b0..b_{K-2})
 \end{verbatim}
 
+図 1 にデータフローを示す。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_architecture_ja.png}
+\caption{CPD（K=3）の構成。バイト 0 は $h_t$ から直出しし、バイト 1..K-1 は、1 バイト右シフトした連続バイト列に対する 2 層 causal SWA デコーダから読み出す。スロット別注入 \texttt{proj\_c(RMSNorm(h\_t))} がトランク文脈を全位置へ入れる。}
+\end{figure}
+
+
 \begin{itemize}
 \tightlist
 \item
@@ -444,6 +457,12 @@ local2 & 0.7986 & 0.7832 / 0.7901 / 0.8226 & 302,662 & 1.35 & 135.1 /
 0.86 & 86.4 / 84.5 & 0 / 0 \\
 \end{longtable}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_four_generations_ja.png}
+\caption{強いトランク（\texttt{concat\_mlp} + modern + Muon + WSD、seed 0）における 4 方式の held-out BPB。日本語と英語である。}
+\end{figure}
+
 弱いトランク（元の Pixel 方式 \texttt{sum} 入力 + classic トランク +
 AdamW）の結果を次に示す。
 
@@ -461,6 +480,12 @@ local2 & 2.0640 & 2.1830 / 2.0660 / 1.9429 & 1.2055 & 1.2267 / 1.1958 /
 \textbf{CPD} & \textbf{1.8697} & 2.2876 / 1.6756 / 1.6459 &
 \textbf{1.0744} & 1.2495 / 0.9869 / 0.9866 & −0.728 \\
 \end{longtable}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_phase_gap_ja.png}
+\caption{強いトランク（日本語）における位相プローブ格差。同じバイトが R ではなく B に落ちたときにどれだけ悪化するかを示す。CPD では格差が消滅する。}
+\end{figure}
 
 注記は次の通りである。
 
@@ -557,6 +582,12 @@ K=3 CPD（1.5905）より悪い。
 0（トランク直出し）が最悪チャネルになる（1.7169）。
 これらの条件の下では、K を長くしても絶対品質は上がらない。 推論には K−1
 = 5 回のデコーダ通過が必要である（50.6 px/s）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_generality_ja.png}
+\caption{レジームを横断した CPD（日本語、seed 0）。弱い Pixel トランク、GRU トランク、K=6 パッチである。各パネルで、改善はデコーダの交換のみによる。}
+\end{figure}
 
 \section{7.
 トレードオフと限界}\label{ux30c8ux30ecux30fcux30c9ux30aaux30d5ux3068ux9650ux754c}
